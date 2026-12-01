@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, Images, Maximize2 } from 'lucide-react';
+import { ExternalLink, Github, Images, Maximize2, Sparkles, ArrowUpRight } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { projects } from '../data/projects';
 
@@ -299,6 +299,47 @@ export default function Projects({ onNavigate }) {
               </motion.article>
             );
           })}
+        </motion.div>
+
+        {/* Cinematic GSAP + Lenis Interactive Showcase Link */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45 }}
+          className="mt-10 overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-r from-gray-950 via-slate-900 to-gray-950 p-6 text-white shadow-lg dark:border-amber-500/25 sm:p-8"
+        >
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-amber-300 uppercase">
+                <Sparkles size={12} />
+                <span>Interactive Motion &amp; WebGL Showcase</span>
+              </div>
+              <h3 className="mt-3 font-heading text-xl font-bold text-white sm:text-2xl">
+                Aurelia Eye Institute — Cinematic GSAP &amp; Lenis Landing Page
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
+                Bespoke luxury medical clinic concept featuring Lenis smooth inertia scrolling,
+                GSAP ScrollTrigger pinned choreography, WebGL GLSL iris optics, and a
+                high-conversion booking funnel.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (onNavigate) {
+                  onNavigate('/eye-clinic');
+                } else {
+                  window.location.pathname = '/eye-clinic';
+                }
+              }}
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-semibold text-gray-950 shadow-md transition-all hover:bg-amber-300 hover:scale-[1.02]"
+            >
+              <span>Launch Live Experience</span>
+              <ArrowUpRight size={16} />
+            </button>
+          </div>
         </motion.div>
       </div>
     </section>

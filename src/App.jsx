@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -8,6 +8,8 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WaraqaPage from './components/WaraqaPage';
+
+const EyeClinicPage = lazy(() => import('./components/eye-clinic/EyeClinicPage'));
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(
@@ -26,7 +28,7 @@ export default function App() {
   const navigateTo = (path) => {
     window.history.pushState({}, '', path);
     setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleBackToPortfolio = () => {
@@ -44,6 +46,20 @@ export default function App() {
 
   if (currentPath === '/waraqa') {
     return <WaraqaPage onBack={handleBackToPortfolio} />;
+  }
+
+  if (currentPath === '/eye-clinic' || currentPath === '/clinic-demo') {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#050608] text-xs tracking-[0.25em] text-[#D4AF6A] uppercase">
+            Loading Cinematic Showcase...
+          </div>
+        }
+      >
+        <EyeClinicPage onBack={handleBackToPortfolio} />
+      </Suspense>
+    );
   }
 
   return (
